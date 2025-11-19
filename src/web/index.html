@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI API 관리 시스템</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header>
+            <h1>🤖 OpenAI API 관리 시스템</h1>
+            <p class="subtitle">AI 채팅 및 텍스트 생성 플랫폼</p>
+            <div class="status" id="apiStatus">
+                <span class="status-indicator"></span>
+                <span class="status-text">서버 상태 확인 중...</span>
+            </div>
+        </header>
+
+        <!-- 탭 네비게이션 -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="chat">💬 채팅</button>
+            <button class="tab-button" data-tab="completion">📝 텍스트 완성</button>
+            <button class="tab-button" data-tab="models">🔧 모델 목록</button>
+        </div>
+
+        <!-- 채팅 탭 -->
+        <div class="tab-content active" id="chat-tab">
+            <div class="chat-container">
+                <h2>AI 채팅</h2>
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <label for="chatModel">모델:</label>
+                        <select id="chatModel">
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="gpt-4-turbo-preview">GPT-4 Turbo</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="chatTemperature">Temperature: <span id="tempValue">0.7</span></label>
+                        <input type="range" id="chatTemperature" min="0" max="2" step="0.1" value="0.7">
+                    </div>
+                    <div class="setting-group">
+                        <label for="chatMaxTokens">Max Tokens:</label>
+                        <input type="number" id="chatMaxTokens" value="500" min="1" max="4000">
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <p>👋 안녕하세요! AI 어시스턴트입니다.</p>
+                        <p>무엇을 도와드릴까요?</p>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <textarea
+                        id="chatInput"
+                        placeholder="메시지를 입력하세요..."
+                        rows="3"
+                    ></textarea>
+                    <button id="chatSendBtn" class="send-btn">전송</button>
+                </div>
+
+                <div id="chatUsage" class="usage-info"></div>
+            </div>
+        </div>
+
+        <!-- 텍스트 완성 탭 -->
+        <div class="tab-content" id="completion-tab">
+            <div class="completion-container">
+                <h2>텍스트 완성</h2>
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <label for="completionModel">모델:</label>
+                        <select id="completionModel">
+                            <option value="gpt-3.5-turbo-instruct">GPT-3.5 Turbo Instruct</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="completionTemperature">Temperature: <span id="compTempValue">0.7</span></label>
+                        <input type="range" id="completionTemperature" min="0" max="2" step="0.1" value="0.7">
+                    </div>
+                    <div class="setting-group">
+                        <label for="completionMaxTokens">Max Tokens:</label>
+                        <input type="number" id="completionMaxTokens" value="100" min="1" max="2000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="promptInput">프롬프트:</label>
+                    <textarea
+                        id="promptInput"
+                        placeholder="텍스트를 입력하면 AI가 이어서 작성합니다..."
+                        rows="5"
+                    ></textarea>
+                </div>
+
+                <button id="completionBtn" class="primary-btn">생성</button>
+
+                <div class="form-group">
+                    <label>결과:</label>
+                    <div id="completionResult" class="result-box"></div>
+                </div>
+
+                <div id="completionUsage" class="usage-info"></div>
+            </div>
+        </div>
+
+        <!-- 모델 목록 탭 -->
+        <div class="tab-content" id="models-tab">
+            <div class="models-container">
+                <h2>사용 가능한 모델</h2>
+                <button id="refreshModelsBtn" class="primary-btn">새로고침</button>
+                <div id="modelsList" class="models-list">
+                    <p class="loading">로딩 중...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer>
+            <p>OpenAI API 관리 시스템 v1.0</p>
+            <p>안전하게 API 키를 관리하고 AI 서비스를 이용하세요</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
